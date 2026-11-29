@@ -123,6 +123,26 @@
     setTimeout(() => { copyBtn.textContent = "Copy acknowledgement"; }, 2500);
   });
 
+  // Click tracking. Custom events need a paid Vercel plan, so each click is
+  // sent as a virtual page view under /click/... (e.g. /click/data/mimic-iv),
+  // which Web Analytics counts on the free plan. If the analytics script is
+  // blocked, window.va is only a queue and nothing is sent.
+  const track = (path) => {
+    try { window.va && window.va("pageview", { route: path, path }); } catch {}
+  };
+  const onLinkClick = (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const card = a.closest(".card");
+    if (card && a.classList.contains("btn-primary")) track(`/click/data/${card.id}`);
+    else if (card && a.classList.contains("btn-ghost")) track(`/click/article/${card.id}`);
+    else if (a.href.includes("github.com/abdullahdmc/open-health-databases")) track("/click/github/repo");
+    else if (/databases\.(csv|json)$/.test(a.getAttribute("href"))) track(`/click/download/${a.getAttribute("href").split(".").pop()}`);
+  };
+  document.addEventListener("click", onLinkClick);
+  document.addEventListener("auxclick", (e) => { if (e.button === 1) onLinkClick(e); }); // middle-click opens a new tab
+  document.getElementById("copy-cite").addEventListener("click", () => track("/click/acknowledgement/copy"));
+
   // Light/dark toggle. The choice is remembered; with no choice the page
   // follows the system setting.
   const themeBtn = document.getElementById("theme-toggle");
