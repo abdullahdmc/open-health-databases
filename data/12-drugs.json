@@ -196,6 +196,18 @@
       "url": "https://zenodo.org/records/11627822",
       "paper": null,
       "tags": ["toxicity", "drug labels"]
+    },
+    {
+      "id": "edmedprices",
+      "name": "US erectile dysfunction medicine cash prices",
+      "description": "Dated cash price quotes for US prescription medicines including sildenafil and tadalafil, with dose counts, strengths, formulations and seller pages. A separate table records online prescribing terms, visit fees and state restrictions.",
+      "provider": "EDmedPrices.com",
+      "region": "USA",
+      "access": "open",
+      "access_note": "Download CSV or JSON without an account. CC BY 4.0.",
+      "url": "https://edmedprices.com/data",
+      "paper": null,
+      "tags": ["drug prices", "prescribing", "telehealth", "sildenafil", "tadalafil"]
     }
   ]
 }
